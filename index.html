@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki ZomboiDidi - Guia dos Sobreviventes</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar" aria-label="Navegação da Wiki">
+        <a class="sidebar-brand" href="#inicio">
+            <img src="assets/banner-zomboididi.png" alt="Logo Project ZomboiDidi">
+            <div class="brand-subtitle">Guia dos Sobreviventes</div>
+        </a>
+
+        <div class="sidebar-search">
+            <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-3.5-3.5"></path>
+                </svg>
+                <input id="wikiSearch" class="search-input" type="search" placeholder="Buscar na wiki..." autocomplete="off" aria-label="Buscar na wiki">
+                <span id="searchKbd" class="search-kbd">/</span>
+                <button id="searchClear" class="search-clear" type="button" aria-label="Limpar busca">&times;</button>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-group-label">Comece Aqui</div>
+            <a class="nav-link active" href="#inicio" data-page="inicio">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>
+                <span>Início e Cenário</span>
+            </a>
+            <a class="nav-link" href="#regras" data-page="regras">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <span>Regras e Atualizações</span>
+            </a>
+
+            <div class="nav-group-label">Sistemas do Servidor</div>
+            <a class="nav-link" href="#economia" data-page="economia">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20"></path></svg>
+                <span>Economia e Mercado</span>
+            </a>
+            <a class="nav-link" href="#profissoes" data-page="profissoes">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m14.7 6.3 3 3-9.4 9.4-3.3.3.3-3.3z"></path><path d="m13 8 3 3"></path></svg>
+                <span>Profissões e Crafting Tier</span>
+            </a>
+            <a class="nav-link" href="#livros" data-page="livros">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                <span>Livros e Tomos</span>
+            </a>
+            <a class="nav-link" href="#mapas" data-page="mapas">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="21"></line></svg>
+                <span>Mapas Anotados e Missões</span>
+            </a>
+            <a class="nav-link" href="#genoma" data-page="genoma">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3v6l-4 7a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 16l-4-7V3"></path><line x1="8" y1="3" x2="16" y2="3"></line></svg>
+                <span>Máquinas de Genoma</span>
+            </a>
+
+            <div class="nav-group-label">Mundo e Sobrevivência</div>
+            <a class="nav-link" href="#eventos" data-page="eventos">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>
+                <span>Eventos Dinâmicos</span>
+            </a>
+            <a class="nav-link" href="#infraestrutura" data-page="infraestrutura">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9z"></path></svg>
+                <span>Infraestrutura e Veículos</span>
+            </a>
+
+            <div class="nav-group-label">Ajuda e Comunidade</div>
+            <a class="nav-link" href="#faq" data-page="faq">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4"></path><circle cx="12" cy="17" r="0.6" fill="currentColor"></circle></svg>
+                <span>Perguntas Frequentes</span>
+            </a>
+            <a class="nav-link nav-support" href="#apoie" data-page="apoie">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12C19 16.5 12 21 12 21z"></path></svg>
+                <span>Apoie e Didicoins</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span><span class="status-dot"></span>Build 42 &bull; 100% PvE</span>
+            <span>ZomboiDidi</span>
+        </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-area">
+        <header class="mobile-bar">
+            <button class="menu-btn" id="menuToggle" type="button" aria-label="Abrir menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            <div class="mobile-title" id="mobileTitle">Início e Cenário</div>
+        </header>
+
+        <main class="content-wrap">
+            <div class="search-panel" id="searchPanel">
+                <div class="search-panel-title">Resultados da busca</div>
+                <div id="searchResults"></div>
+            </div>
+
+            <!-- 1. INÍCIO E CENÁRIO -->
+            <section class="wiki-page active" id="inicio" data-title="Início e Cenário" data-keywords="zomboididi inicio cenario pve entrada discord zonas risco recompensa respawn loot condominio">
+                <div class="hero-card">
+                    <img class="hero-banner" src="assets/banner-zomboididi.png" alt="Project ZomboiDidi">
+                    <p class="hero-tagline">Um servidor cooperativo <strong>100% PvE</strong> em Build 42 focado em sobrevivência duradoura, profissões especializadas, economia entre jogadores e expedições de risco crescente.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#regras">Ler as regras</a>
+                        <a class="btn btn-ghost" href="#economia">Conhecer os sistemas</a>
+                        <a class="btn btn-amber" href="#apoie">Apoiar via LivePix</a>
+                    </div>
+                </div>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Modo</div>
+                        <div class="stat-value">100% PvE</div>
+                        <div class="stat-sub">Foco cooperativo</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Respawn de Loot</div>
+                        <div class="stat-value">Muito demorado</div>
+                        <div class="stat-sub">Valorize expedições</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Safehouse</div>
+                        <div class="stat-value">Assentamento</div>
+                        <div class="stat-sub">Libera após ~16d 16h</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Veículos</div>
+                        <div class="stat-value">6 por jogador</div>
+                        <div class="stat-sub">+600 variantes de mods</div>
+                    </div>
+                </div>
+
+                <h2>Cenário do mundo</h2>
+                <p>No <strong>ZomboiDidi</strong>, sobreviver vai muito além de saquear a casa vizinha. Os recursos espalhados pelas cidades demoram muito tempo para reaparecer, incentivando os jogadores a explorarem regiões mais distantes, negociarem entre si na Máquina de Vendas e se organizarem em expedições de grupo.</p>
+                <p>O mapa possui <strong>zonas de dificuldade</strong> distintas: quanto maior o perigo enfrentado em uma região, maiores tendem a ser as recompensas e o valor do que você traz de volta para casa. Não revelamos os detalhes de cada região aqui para manter a descoberta viva — observe os avisos na tela ao viajar.</p>
+
+                <div class="callout callout-info">
+                    <strong>Como entrar no servidor:</strong> todas as instruções de acesso, endereço e lista de mods ficam no nosso <strong>Discord oficial</strong>. Leia a página de <a href="#regras">Regras e Atualizações</a> antes de conectar — principalmente o aviso sobre desinscrever-se dos mods na Steam.
+                </div>
+
+                <h2>Guias principais</h2>
+                <div class="card-grid">
+                    <a class="info-card" href="#economia">
+                        <div class="info-card-title"><span class="badge badge-amber">Economia</span> Banco e Mercado</div>
+                        <p>Proteja suas economias no Caixa Eletrônico, acumule tokens e negocie com outros sobreviventes na Máquina de Vendas.</p>
+                    </a>
+                    <a class="info-card" href="#profissoes">
+                        <div class="info-card-title"><span class="badge badge-sage">Profissões</span> Crafting Tier</div>
+                        <p>Especializações exclusivas, receitas avançadas em abas próprias (<code>*Tier</code>) e assinatura do artesão nos itens feitos.</p>
+                    </a>
+                    <a class="info-card" href="#livros">
+                        <div class="info-card-title"><span class="badge badge-info">Progresso</span> Livros e Tomos</div>
+                        <p>Produza livros de combate e tomos de maestria para repassar conhecimento a outros moradores do assentamento.</p>
+                    </a>
+                    <a class="info-card" href="#mapas">
+                        <div class="info-card-title"><span class="badge badge-red">Expedições</span> Mapas Anotados</div>
+                        <p>Use a bússola tática para completar missões de Tier 1 a 6, abrir o baú selado e buscar trajes raros.</p>
+                    </a>
+                    <a class="info-card" href="#genoma">
+                        <div class="info-card-title"><span class="badge badge-red">Evolução</span> Máquinas de Genoma</div>
+                        <p>Remova traços negativos ou conquiste traços positivos combinando tempo vivo, tokens e dinheiro.</p>
+                    </a>
+                    <a class="info-card" href="#eventos">
+                        <div class="info-card-title"><span class="badge badge-info">Mundo</span> Eventos e Rádio</div>
+                        <p>Acompanhe lançamentos aéreos pela frequência de emergência, invasões no condomínio e eventos com premiação.</p>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 2. REGRAS E ATUALIZAÇÕES -->
+            <section class="wiki-page" id="regras" data-title="Regras e Atualizações" data-keywords="regras safehouse assentamento condominio rua exploit bug ban temporada anotacao mapa atualizacao manual steam desinscrever wipe">
+                <div class="page-header">
+                    <div class="page-header-top">
+                        <div>
+                            <div class="page-kicker">Comece Aqui</div>
+                            <h1>Regras, Atualizações e Wipe</h1>
+                            <p class="page-lead">Diretrizes de convivência para manter o servidor justo, imersivo e estável para todos.</p>
+                        </div>
+                        <button class="copy-link-btn" type="button" data-copy="regras">Copiar link</button>
+                    </div>
+                </div>
+
+                <div class="page-toc">
+                    <span class="page-toc-label">Nesta página</span>
+                    <button class="toc-btn" type="button" data-jump="sec-regras-conv">Regras gerais</button>
+                    <button class="toc-btn" type="button" data-jump="sec-regras-safe">Safehouses</button>
+                    <button class="toc-btn" type="button" data-jump="sec-regras-bugs">Bugs e Exploits</button>
+                    <button class="toc-btn" type="button" data-jump="sec-regras-mods">Atualizações e Wipe</button>
+                </div>
+
+                <div class="callout callout-danger" id="sec-regras-mods">
+                    <strong>Atenção obrigatória &mdash; Atualizações manuais de mods:</strong> todos os mods do servidor são atualizados <strong>manualmente</strong> pela administração, somente após testes de compatibilidade das novas versões. <strong>Desinscreva-se dos mods na Steam</strong> para evitar que seu jogo baixe uma atualização automática e fique impedido de entrar no servidor antes da liberação oficial.
+                </div>
+
+                <h2 id="sec-regras-safe">Safehouses e o assentamento</h2>
+                <ul>
+                    <li>Safehouses só podem ser reivindicadas <strong>dentro do assentamento (Condomínio)</strong>.</li>
+                    <li>Não-membros não podem entrar nem saquear uma safehouse protegida, e o loot não reaparece dentro dela.</li>
+                    <li><strong>Prazo de liberação por inatividade:</strong> caso nenhum membro visite a safehouse por <strong>400 horas reais</strong> (aproximadamente <strong>16 dias e 16 horas</strong>), a reivindicação expira automaticamente e a casa fica disponível novamente.</li>
+                </ul>
+
+                <h2 id="sec-regras-conv">Regras de convivência e mapa</h2>
+                <div class="rule-list">
+                    <div class="rule-item">
+                        <div class="rule-num">1</div>
+                        <div><strong>Bases livres não podem ser depredadas</strong><p>É proibido destruir ou depredar construções e bases que estejam livres ou abandonadas.</p></div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-num">2</div>
+                        <div><strong>Sem construções em ruas ou bloqueio de POIs</strong><p>É proibido construir em estradas/ruas, bloquear vias de passagem ou fechar acesso a pontos de interesse para impedir outros jogadores de acessá-los.</p></div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-num">3</div>
+                        <div><strong>Sem exploits de spawn de zumbis</strong><p>É proibido usar construções, barreiras ou truques com o objetivo de impedir o surgimento de zumbis em qualquer local do mapa.</p></div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-num">4</div>
+                        <div><strong>Anotações públicas no mapa</strong><p>Não compartilhe marcações públicas no mapa, exceto informações realmente úteis para toda a comunidade (como uma base comunitária ou ponto de apoio).</p></div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-num">5</div>
+                        <div><strong>Respeito e jogo cooperativo (100% PvE)</strong><p>Trate todos os sobreviventes com respeito. O servidor é cooperativo &mdash; sabotagem, armadilhas ou prejuízo proposital a outros jogadores não são tolerados.</p></div>
+                    </div>
+                </div>
+
+                <h2 id="sec-regras-bugs">Bugs, exploits e recompensas</h2>
+                <div class="callout callout-warn">
+                    <strong>Encontrou um bug ou exploit? Avise imediatamente:</strong> quem explorar falhas do jogo ou dos mods para obter vantagem terá o <strong>acesso ao servidor removido até a próxima temporada</strong>. Em contrapartida, jogadores que <strong>reportarem problemas de boa-fé</strong> antes de se beneficiarem recebem <strong>recompensas</strong> da comunidade.
+                </div>
+
+                <h2>Política de wipe</h2>
+                <p>O servidor <strong>não possui data fixa de wipe</strong>. Caso uma reinicialização seja necessária no futuro (por grande atualização do jogo ou fim de temporada), todos os jogadores serão <strong>avisados com antecedência</strong>.</p>
+            </section>
+
+            <!-- 3. ECONOMIA E MERCADO -->
+            <section class="wiki-page" id="economia" data-title="Economia e Mercado" data-keywords="dinheiro carteira banco atm caixa eletronico tokens maquina de vendas mercado phleamarket anunciar comprar devolver comida fresca">
+                <div class="page-header">
+                    <div class="page-header-top">
+                        <div>
+                            <div class="page-kicker">Sistemas do Servidor</div>
+                            <h1>Economia, Banco e Mercado</h1>
+                            <p class="page-lead">Como funcionam carteira, saldo seguro no banco, tokens e negociação direta entre jogadores.</p>
+                        </div>
+                        <button class="copy-link-btn" type="button" data-copy="economia">Copiar link</button>
+                    </div>
+                </div>
+
+                <div class="callout callout-warn">
+                    <strong>Cuidado ao morrer:</strong> o dinheiro carregado na <strong>carteira</strong> e os <strong>tokens</strong> são perdidos quando o personagem morre. Use o <strong>Caixa Eletrônico (ATM)</strong> para guardar suas reservas em segurança.
+                </div>
+
+                <h2>Carteira, Banco e Tokens</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Recurso</th><th>Onde fica</th><th>Perde na morte?</th><th>Como usar</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Carteira</strong></td><td>No personagem</td><td><span class="badge badge-red">Sim</span></td><td>Compra de mapas e bússola, taxas e negociações na Máquina de Vendas</td></tr>
+                            <tr><td><strong>Banco (ATM)</strong></td><td>Caixa Eletrônico</td><td><span class="badge badge-sage">Não</span></td><td>Reserva segura para depositar e sacar quando precisar</td></tr>
+                            <tr><td><strong>Tokens</strong></td><td>Conta do personagem</td><td><span class="badge badge-red">Sim</span></td><td>Evolução de personagem nas Máquinas de Genoma (ganhos por tempo sobrevivido e combate)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Os valores de ganhos, limites da carteira, preços e taxas podem ser ajustados com o tempo para manter a economia equilibrada &mdash; confira sempre o valor exibido diretamente na máquina dentro do jogo.</p>
+
+                <h2>Máquina de Vendas (mercado entre jogadores)</h2>
+                <p>Todas as <strong>Máquinas de Vendas</strong> colocadas nas áreas comuns compartilham o mesmo mercado global. O item anunciado fica guardado com segurança até alguém comprar ou o prazo vencer.</p>
+                <div class="card-grid">
+                    <div class="info-card">
+                        <div class="info-card-title"><span class="badge badge-sage">Comprar</span> Ofertas globais</div>
+                        <p>Filtre por categoria, nome do item ou vendedor (comece a busca com <code>@</code> para filtrar por nome de jogador).</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-title"><span class="badge badge-amber">Vender</span> Anunciar itens</div>
+                        <p>Escolha o preço, a quantidade e a duração do anúncio (Curta, Média ou Longa). <strong>Alimentos só são aceitos frescos.</strong></p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-title"><span class="badge badge-info">Meus Anúncios</span> Gestão</div>
+                        <p>Acompanhe seus itens ativos ou retire um anúncio a qualquer momento (ele volta para Devoluções).</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-title"><span class="badge badge-red">Devoluções</span> Coleta</div>
+                        <p>Retire itens cancelados, expirados ou valores que excederam o limite da sua carteira. Não esqueça de coletar dentro do prazo!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. PROFISSÕES E CRAFTING TIER -->
+            <section class="wiki-page" id="profissoes" data-title="Profissões e Crafting Tier" data-keywords="profissoes medico mecanico fazendeiro artesao construcao engenheiro guarda florestal veterano tier receitas ferreiro soldagem costura armadura">
+                <div class="page-header">
+                    <div class="page-header-top">
+                        <div>
+                            <div class="page-kicker">Sistemas do Servidor</div>
+                            <h1>Profissões e Crafting Tier</h1>
+                            <p class="page-lead">Especializações exclusivas para estimular comércio, trabalho em equipe e itens de qualidade superior.</p>
+                        </div>
+                        <button class="copy-link-btn" type="button" data-copy="profissoes">Copiar link</button>
+                    </div>
+                </div>
+
+                <div class="page-toc">
+                    <span class="page-toc-label">Nesta página</span>
+                    <button class="toc-btn" type="button" data-jump="sec-prof-lista">Profissões</button>
+                    <button class="toc-btn" type="button" data-jump="sec-prof-itens">Itens em destaque</button>
+                    <button class="toc-btn" type="button" data-jump="sec-prof-abas">Abas Tier</button>
+                </div>
+
+                <h2 id="sec-prof-lista">Profissões especializadas</h2>
+                <p>Cada profissão possui funções exclusivas e papel real na comunidade. Quem não tem a profissão ainda pode aprender habilidades pontuais através dos <a href="#livros">Tomos de Maestria</a> produzidos por especialistas nível máximo.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Profissão</th><th>Foco e exclusividades principais</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Médico</strong></td><td>Autópsia, reabilitação acelerada, tratamento avançado e uso seguro de cataplasmas com Erva Knox.</td></tr>
+                            <tr><td><strong>Mecânico</strong></td><td>Recuperação e transferência de peças automotivas, fabricação de escapamentos, expansão de porta-malas e reconstrução de motores.</td></tr>
+                            <tr><td><strong>Engenheiro</strong></td><td>Calibração e disjuntor de geradores, operação em paralelo/nobreak e amplificação de rádios.</td></tr>
+                            <tr><td><strong>Fazendeiro</strong></td><td>Abate aprimorado, rendimento extra em ordenha/tosa e secagem de Erva Knox.</td></tr>
+                            <tr><td><strong>Guarda Florestal</strong></td><td>Coleta rara em florestas (incluindo Erva Knox), pesca e armadilhas reforçadas, rastreamento e culinária tática/defumação.</td></tr>
+                            <tr><td><strong>Veterano</strong></td><td>Cadeia completa de munição, pólvora, kit de limpeza de armas, cópia de chaves e arrombamento exclusivo de veículos abandonados.</td></tr>
+                            <tr><td><strong>Artesão (Construção)</strong></td><td>Equipamentos, ferramentas, armas e armaduras em sistema de <strong>Tier 1 a 3</strong> com assinatura do criador (<code>[Feito por: Nome]</code>).</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 id="sec-prof-itens">Alguns itens especiais das profissões</h2>
+                <div class="item-grid">
+                    <div class="item-card">
+                        <div class="item-icon-box"><img class="item-icon-img" src="assets/icons/knox-herb.png" alt="Erva Knox"></div>
+                        <div class="item-card-meta">
+                            <div class="item-card-name">Erva Knox</div>
+                            <div class="item-card-sub">Coleta rara / Medicina</div>
+                        </div>
+                    </div>
+                    <div class="item-card">
+                        <div class="item-icon-box"><img class="item-icon-img" src="assets/icons/knox-cataplasm.png" alt="Cataplasma Knox"></div>
+                        <div class="item-card-meta">
+                            <div class="item-card-name">Cataplasma Knox</div>
+                            <div class="item-card-sub">Tratamento médico</div>
+                        </div>
+                    </div>
+                    <div class="item-card">
+                        <div class="item-icon-box"><img class="item-icon-img" src="assets/icons/meat-smoker.png" alt="Defumador de Carne"></div>
+                        <div class="item-card-meta">
+                            <div class="item-card-name">Defumador de Carne</div>
+                            <div class="item-card-sub">Culinária / Conservação</div>
+                        </div>
+                    </div>
+                    <div class="item-card">
+                        <div class="item-icon-box"><img class="item-icon-img" src="assets/icons/salt-rock.png" alt="Pedra de Sal Mineral"></div>
+                        <div class="item-card-meta">
+                            <div class="item-card-name">Pedra de Sal Mineral</div>
+                            <div class="item-card-sub">Coleta / Pecuária e preparo</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 id="sec-prof-abas">Abas separadas de Crafting Tier</h2>
+                <p>Para manter o menu de criação limpo enquanto você treina receitas comuns, todas as receitas com sistema de Tier ficam organizadas em abas próprias terminadas em <strong>Tier</strong>.</p>
+                <details class="wiki-details">
+                    <summary>Ver todas as 14 abas Tier do menu de criação</summary>
+                    <div class="wiki-details-body">
+                        <div class="chip-list">
+                            <span class="chip">Armaduras Tier</span>
+                            <span class="chip">Montagem Tier</span>
+                            <span class="chip">Ferraria Tier</span>
+                            <span class="chip">Lâminas Tier</span>
+                            <span class="chip">Carpintaria Tier</span>
+                            <span class="chip">Entalhe Tier</span>
+                            <span class="chip">Lascamento Tier</span>
+                            <span class="chip">Alvenaria Tier</span>
+                            <span class="chip">Metalurgia Tier</span>
+                            <span class="chip">Reparo Tier</span>
+                            <span class="chip">Sobrevivência Tier</span>
+                            <span class="chip">Costura Tier</span>
+                            <span class="chip">Ferramentas Tier</span>
+                            <span class="chip">Armamento Tier</span>
+                        </div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- 5. LIVROS E TOMOS -->
+            <section class="wiki-page" id="livros" data-title="Livros e Tomos" data-keywords="livros habilidade combate tomos maestria escrever ler limite usos receita branco caderno cola linha couro">
+                <div class="page-header">
+                    <div class="page-header-top">
+                        <div>
+                            <div class="page-kicker">Sistemas do Servidor</div>
+                            <h1>Livros de Habilidade e Tomos de Maestria</h1>
+                            <p class="page-lead">Transforme conhecimento acumulado em itens negociáveis para ensinar outros sobreviventes.</p>
+                        </div>
+                        <button class="copy-link-btn" type="button" data-copy="livros">Copiar link</button>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Tipo</th><th>Criação por vida</th><th>Usos por item</th><th>Material base</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Livros de Habilidade (Combate)</strong></td>
+                                <td><strong>2 vezes</strong> por volume</td>
+                                <td><strong>2 usos</strong></td>
+                                <td>Livro em branco (<code>6</code> tiras de couro, <code>2</code> cola, <code>10</code> linha, <code>1</code> caderno)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tomos de Maestria</strong></td>
+                                <td><strong>3 vezes</strong> por vida</td>
+                                <td><strong>1 uso</strong></td>
+                                <td>Tomo em branco (<code>6</code> tiras de couro, <code>2</code> cola, <code>10</code> linha, <code>1</code> caderno) + caneta</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>Livros de Habilidade (Combate)</h2>
+                <p>Os livros de combate <strong>não aparecem soltos no loot nem na coleta</strong> &mdash; eles são produzidos por jogadores experientes a partir de um Livro em Branco e uma caneta, cobrindo os volumes de níveis 1&ndash;2 até 9&ndash;10:</p>
+                <div class="chip-list">
+                    <span class="chip">Machado</span>
+                    <span class="chip">Impacto Longo</span>
+                    <span class="chip">Impacto Curto</span>
+                    <span class="chip">Lâmina Curta</span>
+                    <span class="chip">Lança</span>
+                </div>
+
+                <div class="callout callout-tip">
+                    <strong>Comércio inteligente:</strong> como cada volume tem limite de usos e de criações por vida do personagem, livros bem feitos e tomos são itens muito valiosos na Máquina de Vendas.
+                </div>
+
+                <h2>Tomos de Maestria</h2>
+                <p>Especialistas que alcançam <strong>nível 10</strong> nas perícias necessárias podem registrar uma técnica em um <strong>Tomo em Branco</strong> (categoria <code>Escrita</code>). Cada tomo permite que outro jogador aprenda aquela técnica específica mesmo sem ter a profissão de origem.</p>
+                <details class="wiki-details">
+                    <summary>Ver todos os 18 Tomos de Maestria e requisitos</summary>
+                    <div class="wiki-details-body">
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr><th>Tomo</th><th>Requisito para escrever (nível 10)</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Autópsia</td><td>Primeiros Socorros 10</td></tr>
+                                    <tr><td>Reabilitação</td><td>Primeiros Socorros 10</td></tr>
+                                    <tr><td>Alívio de Dor</td><td>Primeiros Socorros 10</td></tr>
+                                    <tr><td>Forrageio Knox</td><td>Coleta 10</td></tr>
+                                    <tr><td>Disjuntor de Gerador</td><td>Elétrica 10</td></tr>
+                                    <tr><td>Amplificar Rádio</td><td>Elétrica 10</td></tr>
+                                    <tr><td>Recuperar Peça Automotiva</td><td>Mecânica 10</td></tr>
+                                    <tr><td>Escapamentos Leves</td><td>Mecânica 10 + Soldagem 10</td></tr>
+                                    <tr><td>Munição Civil</td><td>Recarga 10</td></tr>
+                                    <tr><td>Copiar Chaves</td><td>Manutenção 10</td></tr>
+                                    <tr><td>Secar Erva Knox</td><td>Agricultura 10</td></tr>
+                                    <tr><td>Abate Básico</td><td>Esquartejamento 10</td></tr>
+                                    <tr><td>Culinária Tática</td><td>Culinária 10</td></tr>
+                                    <tr><td>Pesca e Armadilhas</td><td>Pesca 10 + Armadilhas 10</td></tr>
+                                    <tr><td>Mochilas Cargo</td><td>Costura 10</td></tr>
+                                    <tr><td>Ferramentas Forjadas</td><td>Ferraria 10 + Manutenção 10</td></tr>
+                                    <tr><td>Armas de Madeira</td><td>Carpintaria 10 + Manutenção 10</td></tr>
+                                    <tr><td>Armaduras Leves</td><td>Soldagem 10 + Costura 10 + Entalhe 10 + Manutenção 10</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- 6. MAPAS ANOTADOS E MISSÕES -->
+            <section class="wiki-page" id="mapas" data-title="Mapas Anotados e Missões" data-keywords="mapas anotados mural missoes bussola tier ambush riders bau selado tema expedicao">
+                <div class="page-header">
+                    <div class="page-header-top">
+                        <div>
+                            <div class="page-kicker">Sistemas do Servidor</div>
+                            <h1>Mapas Anotados e Missões</h1>
+                            <p class="page-lead">Expedições de Tier 1 a 6 guiadas por bússola tática, com hordas escalonadas e recompensas direto no baú selado.</p>
+                        </div>
+                        <button class="copy-link-btn" type="button" data-copy="mapas">Copiar link</button>
+                    </div>
+                </div>
+
+                <h2>Como funciona uma expedição</h2>
+                <ol class="step-list">
+                    <li>Adquira um <strong>Mapa Anotado</strong> e uma <strong>Bússola Direcional</strong> no <strong>Mural de Missões</strong> (ao usar a bússola, qualquer item de duas mãos é guardado automaticamente).</li>
+                    <li>Siga a marcação no mapa passando pelas etapas de busca e prepare-se para emboscadas durante a confirmação de cada ponto.</li>
+                    <li>Na etapa final, escave o local com uma pá e defenda a área até o <strong>baú selado</strong> surgir.</li>
+                    <li>Clique com o botão direito no baú selado, escolha o tema desejado (<strong>Alimentos, Ferramentas, Medicina, Mecânica ou Armas</strong>) e recolha os suprimentos direto lá dentro. Esvazie o baú inteiro para encerrar o ponto (ele desaparece depois de totalmente limpo).</li>
+                </ol>
+
+                <h2>Tiers de dificuldade</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Tier</th><th>Perfil recomendado</th><th>Recompensa no baú</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Nível 1 &ndash; 2</strong></td><td>Solo</td><td>Loot inicial no tema escolhido e equipamentos de entrada</td></tr>
+                            <tr><td><strong>Nível 3</strong></td><td>Solo experiente ou dupla</td><td>Volume intermediário e melhor variedade</td></tr>
+                            <tr><td><strong>Nível 4 &ndash; 6</strong></td><td>Grupo (2 a 6 sobreviventes)</td><td>Alto volume e armamento/suprimentos de alto nível</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>Trajes exclusivos de expedição</h2>
+                <div class="item-grid">
+                    <div class="item-card">
+                        <div class="item-icon-box"><img class="item-icon-img" src="assets/icons/ambush-jacket.png" alt="Jaqueta Ambush"></div>
+                        <div class="item-card-meta">
+                            <div class="item-card-name">Jaqueta Ambush</div>
+                            <div class="item-card-sub">Não reparável</div>
+                        </div>
+                    </div>
+                    <div class="item-card">
+                        <div class="item-icon-box"><img class="item-icon-img" src="assets/icons/ambush-trousers.png" alt="Calça Ambush"></div>
+                        <div class="item-card-meta">
+                            <div class="item-card-name">Calça Ambush</div>
+                            <div class="item-card-sub">Não reparável</div>
+                        </div>
+                    </div>
+                    <div class="item-card">
+                        <div class="item-icon-box"><img class="item-icon-img" src="assets/icons/ambush-boots.png" alt="Botas Ambush"></div>
+                        <div class="item-card-meta">
+                            <div class="item-card-name">Botas Ambush</div>
+                            <div class="item-card-sub">Não reparável</div>
+                        </div>
+                    </div>
+                    <div class="item-card">
+                        <div class="item-icon-box"><img class="item-icon-img" src="assets/icons/ambush-helmet.png" alt="Capacete da Segunda Chance"></div>
+                        <div class="item-card-meta">
+                            <div class="item-card-name">Capacete Segunda Chance</div>
+                            <div class="item-card-sub">Não reparável</div>
+                        </div>
+                    </div>
+                    <div class="item-card">
+                        <div class="item-icon-box"><img class="item-icon-img" src="assets/icons/riders-jacket.png" alt="Jaqueta Riders"></div>
+                        <div class="item-card-meta">
+                            <div class="item-card-name">Jaqueta Riders</div>
+                            <div class="item-card-sub">Rara &bull; Não reparável</div>
+                        </div>
+                    </div>
+                    <div class="item-card">
+                        <div class="item-icon-box"><img class="item-icon-img" src="assets/icons/riders-vest.png" alt="Colete Riders"></div>
+                        <div class="item-card-meta">
+                            <div class="item-card-name">Colete Riders</div>
+                            <div class="item-card-sub">Raro &bull; Não reparável</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="callout callout-tip">
+                    <strong>Raridade preservada:</strong> as roupas Ambush e Riders encontradas nos zumbis das expedições <strong>não podem ser reparadas</strong>. Para conseguir peças em estado perfeito, será preciso continuar encarando novas missões.
+                </div>
+            </section>
+
+            <!-- 7. MÁQUINAS DE GENOMA -->
+            <section class="wiki-page" id="genoma" data-title="Máquinas de Genoma" data-keywords="genoma traits tracos negativos positivos tokens evolucao tempo sobrevivencia sequenciador sintetizador">
+                <div class="page-header">
+                    <div class="page-header-top">
+                        <div>
+                            <div class="page-kicker">Sistemas do Servidor</div>
+                            <h1>Máquinas de Genoma</h1>
+                            <p class="page-lead">Um sistema criado para simular a evolução natural do sobrevivente ao longo da sua jornada.</p>
+                        </div>
+                        <button class="copy-link-btn" type="button" data-copy="genoma">Copiar link</button>
+                    </div>
+                </div>
+
+                <p>Com o tempo, um sobrevivente experiente supera medos e fraquezas ou desenvolve novas capacidades. As <strong>Máquinas de Genoma</strong> representam essa evolução &mdash; por isso exigem <strong>tempo de sobrevivência</strong>, <strong>tokens</strong> e <strong>dinheiro</strong> na carteira para desbloquear cada mudança.</p>
+
+                <div class="card-grid">
+                    <div class="info-card">
+                        <div class="info-card-title"><span class="badge badge-sage">Remoção</span> Sequenciador de Genoma</div>
+                        <p>Permite remover traços negativos do personagem atual quando você atinge o tempo mínimo vivo e reúne os tokens e o valor necessário.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-title"><span class="badge badge-amber">Aquisição</span> Sintetizador de Genoma</div>
+                        <p>Permite conquistar traços positivos ao longo da sobrevivência. Respeita conflitos entre traços incompatíveis e exige dedicação.</p>
+                    </div>
+                </div>
+
+                <div class="callout callout-warn">
+                    <strong>Lembre-se:</strong> os tokens e os dias sobrevividos são individuais de cada personagem. Se você morrer, começa a jornada de evolução novamente.
+                </div>
+            </section>
+
+            <!-- 8. EVENTOS DINÂMICOS -->
+            <section class="wiki-page" id="eventos" data-title="Eventos Dinâmicos" data-keywords="airdrop lancamento aereo radio emergencia aebs invasao horda condominio eventos comunidade premiacao">
+                <div class="page-header">
+                    <div class="page-header-top">
+                        <div>
+                            <div class="page-kicker">Mundo e Sobrevivência</div>
+                            <h1>Eventos Dinâmicos e Premiações</h1>
+                            <p class="page-lead">Acontecimentos que movimentam o mapa, exigem rádio ligado e unem os moradores do assentamento.</p>
+                        </div>
+                        <button class="copy-link-btn" type="button" data-copy="eventos">Copiar link</button>
+                    </div>
+                </div>
+
+                <div class="card-grid">
+                    <div class="info-card">
+                        <div class="info-card-title"><span class="badge badge-info">AEBS</span> Lançamento Aéreo</div>
+                        <p>Sintonize a <strong>frequência de emergência</strong> em um rádio para receber avisos de atividade aérea. Quando um airdrop é lançado, a região aparece marcada no mapa e o local é protegido por guardiões proporcionais ao nível do suprimento.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-title"><span class="badge badge-red">Horda</span> Invasões no Condomínio</div>
+                        <p>O assentamento pode enfrentar tanto invasões silenciosas quanto grandes invasões com <strong>aviso prévio</strong>, para que os moradores organizem a defesa das entradas em conjunto.</p>
+                    </div>
+                </div>
+
+                <h2>Eventos especiais com premiação</h2>
+                <p>Além dos eventos automáticos do mundo, o servidor realiza <strong>eventos organizados com premiações</strong> para a comunidade. As <strong>datas e horários são sempre combinados junto com os jogadores</strong> no Discord, buscando o melhor momento para a maioria participar.</p>
+
+                <div class="callout callout-tip">
+                    <strong>Dica:</strong> ande sempre com um rádio capaz de sintonizar a frequência de emergência (canal único oficial do jogo) para não perder nenhum aviso de lançamento aéreo.
+                </div>
+            </section>
+
+            <!-- 9. INFRAESTRUTURA, VEÍCULOS E COSMÉTICOS -->
+            <section class="wiki-page" id="infraestrutura" data-title="Infraestrutura e Veículos" data-keywords="energia agua epr usina subestacao veiculos carros motos monster truck skins claim desgaste cosméticos">
+                <div class="page-header">
+                    <div class="page-header-top">
+                        <div>
+                            <div class="page-kicker">Mundo e Sobrevivência</div>
+                            <h1>Infraestrutura, Veículos e Cosméticos</h1>
+                            <p class="page-lead">Restauração dos serviços públicos, frota ampliada de veículos, motos calibradas e personalização visual.</p>
+                        </div>
+                        <button class="copy-link-btn" type="button" data-copy="infraestrutura">Copiar link</button>
+                    </div>
+                </div>
+
+                <h2>Restauração de energia e água</h2>
+                <p>O servidor conta com um sistema cooperativo para restaurar temporariamente a <strong>energia elétrica</strong> (usina e subestações) e o <strong>fornecimento de água</strong>. As reparações exigem habilidade em Elétrica e Metalurgia, peças específicas, silêncio ou defesa durante a ativação e somam dias extras de serviço para todo o mapa.</p>
+
+                <h2>Frota e regras de veículos</h2>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Variedade</div>
+                        <div class="stat-value">+600 variantes</div>
+                        <div class="stat-sub">Mods ativos + frota vanilla</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Reivindicação</div>
+                        <div class="stat-value">6 veículos</div>
+                        <div class="stat-sub">Limite por jogador</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Desgaste</div>
+                        <div class="stat-value">Mapa inteiro</div>
+                        <div class="stat-sub">Cuide da manutenção</div>
+                    </div>
+                </div>
+
+                <ul>
+                    <li><strong>Motos e veículos abertos calibrados:</strong> há motos, quadriciclos, kart e carrinho de golfe com dirigibilidade ajustada para curvas mais naturais. Por serem abertos, <strong>zumbis conseguem atacar o piloto diretamente</strong> &mdash; não pare no meio da horda!</li>
+                    <li><strong>Monster Truck exclusivo:</strong> um veículo bem raro com <strong>7 variantes visuais</strong> espalhado pelo mapa (e suporte opcional a blindagens).</li>
+                    <li><strong>Veículos não reivindicados:</strong> todos os veículos fora da sua proteção sofrem <strong>desgaste gradual com o tempo</strong> em todo o mapa, incentivando manutenção real e evitando acúmulo de sucatas.</li>
+                </ul>
+
+                <h2>Personalização estética (Cosméticos)</h2>
+                <p>As máquinas de cosméticos (Roupas, Armas e Veículos) permitem aplicar visuais diferenciados preservando a condição e os reparos do seu item. Novos catálogos de skins serão anunciados na página <a href="#apoie">Apoie e Didicoins</a> assim que ficarem disponíveis.</p>
+            </section>
+
+            <!-- 10. FAQ -->
+            <section class="wiki-page" id="faq" data-title="Perguntas Frequentes" data-keywords="faq duvidas erro mod versao steam morri dinheiro bussola comida podre vender didicoins">
+                <div class="page-header">
+                    <div class="page-header-top">
+                        <div>
+                            <div class="page-kicker">Ajuda e Comunidade</div>
+                            <h1>Perguntas Frequentes (FAQ)</h1>
+                            <p class="page-lead">Respostas rápidas para as dúvidas mais comuns ao começar no ZomboiDidi.</p>
+                        </div>
+                        <button class="copy-link-btn" type="button" data-copy="faq">Copiar link</button>
+                    </div>
+                </div>
+
+                <details class="wiki-details" open>
+                    <summary>Não consigo entrar no servidor por erro de versão de mod. O que faço?</summary>
+                    <div class="wiki-details-body">
+                        <p style="margin-top:10px;">Como atualizamos os mods manualmente após testes, desinscreva-se dos mods na Steam para que o jogo baixe exatamente a versão do servidor ao reconectar.</p>
+                    </div>
+                </details>
+                <details class="wiki-details">
+                    <summary>Morri e perdi meu dinheiro e meus tokens. É normal?</summary>
+                    <div class="wiki-details-body">
+                        <p style="margin-top:10px;">Sim. O dinheiro na carteira e os tokens pertencem ao personagem vivo e são perdidos na morte. Para proteger seu dinheiro, deposite sempre no <strong>Caixa Eletrônico (Banco)</strong>.</p>
+                    </div>
+                </details>
+                <details class="wiki-details">
+                    <summary>Por que não consigo vender comida na Máquina de Vendas?</summary>
+                    <div class="wiki-details-body">
+                        <p style="margin-top:10px;">A Máquina de Vendas aceita <strong>apenas comida fresca</strong>. Alimentos estragados ou já passados são bloqueados automaticamente.</p>
+                    </div>
+                </details>
+                <details class="wiki-details">
+                    <summary>Por que não consigo colocar minha safehouse fora do Condomínio?</summary>
+                    <div class="wiki-details-body">
+                        <p style="margin-top:10px;">No ZomboiDidi as safehouses são exclusivas do assentamento. Lembre-se de visitá-la dentro do prazo (~16 dias e 16 horas reais) para não perder a reivindicação.</p>
+                    </div>
+                </details>
+                <details class="wiki-details">
+                    <summary>Os Didicoins dão vantagem de combate ou loot?</summary>
+                    <div class="wiki-details-body">
+                        <p style="margin-top:10px;">Não. Os Didicoins são voltados a <strong>skins e cosméticos</strong>. As primeiras coleções ainda estão em produção e serão listadas na aba <a href="#apoie">Apoie e Didicoins</a> assim que ficarem prontas.</p>
+                    </div>
+                </details>
+            </section>
+
+            <!-- 11. APOIE E DIDICOINS -->
+            <section class="wiki-page" id="apoie" data-title="Apoie e Didicoins" data-keywords="apoie doacao livepix qrcode didicoins skins cosmeticos ajuda servidor">
+                <div class="page-header">
+                    <div class="page-header-top">
+                        <div>
+                            <div class="page-kicker amber">Ajuda e Comunidade</div>
+                            <h1>Apoie o Servidor e Didicoins</h1>
+                            <p class="page-lead">Toda contribuição é voluntária e ajuda diretamente a manter o servidor ZomboiDidi online.</p>
+                        </div>
+                        <button class="copy-link-btn" type="button" data-copy="apoie">Copiar link</button>
+                    </div>
+                </div>
+
+                <div class="support-grid">
+                    <div class="info-card">
+                        <div class="info-card-title"><span class="badge badge-amber">LivePix</span> Como apoiar</div>
+                        <p style="margin-bottom:12px;">As doações ajudam a custear hospedagem, manutenção e evolução contínua do servidor.</p>
+                        <ol style="font-size:0.9rem;padding-left:18px;margin-bottom:18px;">
+                            <li>Escaneie o QR Code ao lado ou clique no botão abaixo.</li>
+                            <li>Escolha o valor desejado no LivePix.</li>
+                            <li>Informe seu nick do jogo na mensagem para vincular seus <strong>Didicoins</strong>.</li>
+                        </ol>
+                        <a class="btn btn-amber" style="width:100%;" href="https://livepix.gg/k0ichi" target="_blank" rel="noopener noreferrer">Abrir livepix.gg/k0ichi</a>
+                        <div class="callout callout-tip" style="margin:16px 0 0;font-size:0.86rem;">
+                            <strong>Para que servem os Didicoins:</strong> liberar <strong>skins e cosméticos</strong> exclusivos (roupas, armas e veículos), sem dar vantagem injusta na sobrevivência. As coleções ainda estão sendo criadas e esta página será atualizada assim que forem lançadas.
+                        </div>
+                    </div>
+
+                    <div class="livepix-embed-card">
+                        <div class="info-card-title" style="justify-content:center;">QR Code LivePix</div>
+                        <div class="livepix-frame-wrap">
+                            <iframe class="livepix-frame"
+                                    src="https://widget.livepix.gg/embed/01dcd79a-feb5-4ee9-ba9a-f7694b3a1b73"
+                                    title="QR Code LivePix ZomboiDidi"
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer"></iframe>
+                        </div>
+                        <p class="livepix-note">Se o widget não carregar por causa de bloqueador de anúncios, use o botão <a href="https://livepix.gg/k0ichi" target="_blank" rel="noopener noreferrer">livepix.gg/k0ichi</a>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="page-pager" id="pagePager"></div>
+        </main>
+
+        <footer class="site-footer">
+            <span>ZomboiDidi &mdash; Guia da comunidade (Build 42 &bull; 100% PvE)</span>
+            <div class="footer-links">
+                <a class="footer-support-link" href="#apoie">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12C19 16.5 12 21 12 21z"></path></svg>
+                    Apoie o servidor (LivePix)
+                </a>
+                <button class="footer-top-btn" id="backToTop" type="button">Voltar ao topo</button>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
